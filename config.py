@@ -1,0 +1,65 @@
+
+SYMBOL = "XAUUSD"
+TIMEFRAME_30M = "M30"
+TIMEFRAME_1M = "M1"
+
+
+DEFAULT_RISK_PERCENT = 0.05 
+DEFAULT_BALANCE = 10000
+PIP_VALUE = 10.0  
+
+
+RRR = 1.25 
+MAX_CANDLE_SIZE_FOR_FULL_SL = 100  
+SL_PERCENT_FOR_LARGE_CANDLE = 0.70  
+
+
+REFERENCE_HOUR_LOCAL = 15
+REFERENCE_MINUTE = 0
+
+
+UTC_OFFSET_HOURS = 5
+UTC_OFFSET_MINUTES = 30
+
+
+BREAKOUT_WINDOW_MINUTES = 30
+
+
+class TradingMode:
+    LIVE = "live"          
+    DEMO = "demo"           
+    PAPER = "paper"        
+    BACKTEST = "backtest"   
+
+
+class CaseConfig:
+  
+    CASE0_ENABLED = True
+    CASE0_MAX_TRADES_PER_DAY = 1 
+    
+  
+    CASE1_ENABLED = True
+    CASE1_MAX_TRADES_PER_DAY = None  
+    
+   
+    CASE2_ENABLED = True
+    CASE2_MAX_TRADES_PER_DAY = None
+    CASE2_CAP_TP_AT_REF_LOW = True  
+    
+   
+    CASE3_ENABLED = True
+    CASE3_MAX_TRADES_PER_DAY = None  
+
+
+MT5_MAGIC_NUMBER = 930930  
+MT5_DEVIATION = 20  
+MT5_COMMENT_PREFIX = "XAUUSD_BOT"
+
+
+LOG_TO_FILE = True
+LOG_FILE_PATH = "logs/trading.log"
+LOG_LEVEL = "INFO"  
+
+
+EXPORT_TO_EXCEL = True
+RESULTS_FOLDER = "results"

@@ -298,6 +298,40 @@ class MT5Connector:
             'comment': p.comment
         } for p in positions if p.magic == config.MT5_MAGIC_NUMBER]
     
+    def modify_position_sl(self, ticket: int, new_sl: float) -> bool:
+        """Modify the stop loss of an open position."""
+        if not self.connected:
+            return False
+        
+        # Get the position to find its current TP
+        positions = mt5.positions_get(ticket=ticket)
+        if positions is None or len(positions) == 0:
+            print(f"   ❌ Position {ticket} not found")
+            return False
+        
+        position = positions[0]
+        
+        request = {
+            "action": mt5.TRADE_ACTION_SLTP,
+            "symbol": self.symbol,
+            "position": ticket,
+            "sl": new_sl,
+            "tp": position.tp,
+            "magic": config.MT5_MAGIC_NUMBER,
+        }
+        
+        result = mt5.order_send(request)
+        
+        if result is None:
+            print(f"   ❌ Modify SL failed: {mt5.last_error()}")
+            return False
+        
+        if result.retcode != mt5.TRADE_RETCODE_DONE:
+            print(f"   ❌ Modify SL failed: {result.retcode} - {result.comment}")
+            return False
+        
+        return True
+    
     def _get_timeframe(self, tf_str: str):
         tf_map = {
             'M1': mt5.TIMEFRAME_M1,

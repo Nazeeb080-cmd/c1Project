@@ -91,8 +91,8 @@ class TradeExecutor:
 
         if self.mode in [config.TradingMode.LIVE, config.TradingMode.DEMO]:
             if self.mt5:
-                result = self.mt5.place_buy_limit(
-                    entry_price, sl_tp['stop_loss'], sl_tp['take_profit'], lot_size
+                result = self.mt5.place_limit_order(
+                    "BUY", lot_size, entry_price, sl_tp['stop_loss'], sl_tp['take_profit'], case_type
                 )
                 if result and result.get('ticket'):
                     order_info['ticket'] = result['ticket']

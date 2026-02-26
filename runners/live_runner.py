@@ -73,7 +73,7 @@ class LiveRunner:
         if candles is None or len(candles) < 2:
             return
 
-        last_closed = candles[-2]
+        last_closed = candles[-1]
         ct = candle_time(last_closed)
 
         if self.last_candle_time and ct <= self.last_candle_time:

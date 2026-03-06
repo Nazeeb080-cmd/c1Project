@@ -74,6 +74,12 @@ class TradeExecutor:
                                 signal_time_utc2, tp_cap=None):
         entry_price = signal_candle['high']
         sl_tp = self.calculate_sl_tp(entry_price, signal_candle, tp_cap)
+
+        if self.mt5 and self.mode in [config.TradingMode.LIVE, config.TradingMode.DEMO]:
+            account = self.mt5.get_account_info()
+            if account:
+                balance = account['balance']
+
         lot_size = self.calculate_lot_size(balance, sl_tp['sl_pips'])
 
         print(f"\n   🚀 {case_type} LIMIT ORDER")

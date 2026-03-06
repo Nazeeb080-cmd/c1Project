@@ -46,6 +46,7 @@ class LiveRunner:
 
         account = self.mt5.get_account_info()
         if account:
+            self.shared_state.current_balance = account['balance']
             print(f"💰 Balance: ${account['balance']:,.2f}")
 
         self._load_last_reference()
@@ -223,6 +224,7 @@ class LiveRunner:
                 print(f"   📢 {pos['case_type']} 80% TP reached @ bid {bid:.2f}")
                 telegram_notifier.notify_tp_approaching(
                     pos['case_type'], pos['notify_level'], f"bid {bid:.2f}")
+
 
     def stop(self):
         self.running = False

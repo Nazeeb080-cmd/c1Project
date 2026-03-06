@@ -202,6 +202,30 @@ class MT5Connector:
             return None
         
         if result.retcode != mt5.TRADE_RETCODE_DONE:
+            # If invalid price (10015), price may have moved — retry with fresh price
+            if result.retcode == 10015:
+                print(f"⚠️ Price moved, retrying with updated order type...")
+                bid, ask = self.get_current_price()
+                if order_type == "BUY":
+                    if limit_price > ask:
+                        request["type"] = mt5.ORDER_TYPE_BUY_STOP
+                        order_type_name = "BUY_STOP"
+                    else:
+                        request["type"] = mt5.ORDER_TYPE_BUY_LIMIT
+                        order_type_name = "BUY_LIMIT"
+                
+                result = mt5.order_send(request)
+                if result and result.retcode == mt5.TRADE_RETCODE_DONE:
+                    return {
+                        'ticket': result.order,
+                        'volume': volume,
+                        'price': limit_price,
+                        'sl': sl,
+                        'tp': tp,
+                        'comment': comment,
+                        'order_type': order_type_name
+                    }
+            
             print(f"❌ Limit order failed: {result.retcode} - {result.comment}")
             return None
         
